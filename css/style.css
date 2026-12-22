@@ -56,10 +56,15 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 68px;
+  gap: 24px;
+  min-height: 68px;
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 
 .logo {
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--accent);
   font-weight: 800;
   font-size: 1.15rem;
@@ -69,7 +74,9 @@ header {
 
 .links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 24px;
 }
 
 .links a {
@@ -359,4 +366,22 @@ dialog p {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+/* Cabeçalho no celular: nome em cima, opções embaixo, sem apertar */
+@media (max-width: 640px) {
+  .nav {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .links {
+    justify-content: center;
+    gap: 6px 18px;
+  }
+  .links a {
+    font-size: 0.9rem;
+  }
 }
